@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Accrual_Quarter_Start__c</fullName>
+    <label>Accrual Quarter Start</label>
+    <type>Date</type>
+</CustomField>

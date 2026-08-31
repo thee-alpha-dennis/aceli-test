@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Config_Values_Must_Be_Nonnegative</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+Minimum_OI_Loan_Amount__c &lt; 0,
+Minimum_FLC_Loan_Amount__c &lt; 0,
+OI_Revenue_Threshold__c &lt; 0,
+OI_Revenue_Rate__c &lt; 0,
+OI_Impact_Amount_Per_Point__c &lt; 0,
+FLC_Base_Rate__c &lt; 0,
+FLC_Returning_Increment__c &lt; 0,
+FLC_Impact_Rate_Per_Point__c &lt; 0,
+OI_Monthly_Accrual_Rate__c &lt; 0,
+FLC_Monthly_Accrual_Rate__c &lt; 0
+)</errorConditionFormula>
+    <errorMessage>Rates, thresholds, and impact values cannot be negative.</errorMessage>
+</ValidationRule>

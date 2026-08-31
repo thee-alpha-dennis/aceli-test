@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata"><fullName>OI_Eligible__c</fullName><defaultValue>false</defaultValue><label>OI Eligible</label><type>Checkbox</type></CustomField>

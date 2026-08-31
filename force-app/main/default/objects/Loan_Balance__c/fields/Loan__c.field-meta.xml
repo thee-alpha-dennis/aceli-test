@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loan__c</fullName>
+    <label>Loan</label>
+    <referenceTo>Loan__c</referenceTo>
+    <relationshipLabel>Loan Balances</relationshipLabel>
+    <relationshipName>Loan_Balances</relationshipName>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

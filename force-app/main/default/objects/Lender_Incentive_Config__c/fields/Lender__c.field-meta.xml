@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lender__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Lender</label>
+    <referenceTo>Account</referenceTo>
+    <relationshipLabel>Lender Incentive Configs</relationshipLabel>
+    <relationshipName>Lender_Incentive_Configs</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>

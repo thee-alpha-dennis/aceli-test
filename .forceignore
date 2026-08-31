@@ -1,0 +1,6 @@
+# Salesforce local state
+.sf/
+.sfdx/
+
+# Local assessment source retained for reference
+Exercise/
