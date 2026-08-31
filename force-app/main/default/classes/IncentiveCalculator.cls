@@ -34,7 +34,10 @@ public with sharing class IncentiveCalculator {
             incentivesToSave.add(incentive);
         }
 
-        upsert incentivesToSave Loan_Key__c;
+        // Existing incentives already carry their Salesforce Id; new incentives do not.
+        // A regular upsert therefore updates legacy rows whose Loan_Key__c was blank
+        // and inserts new rows without treating an existing Id as an external-key insert.
+        upsert incentivesToSave;
     }
 
     public static void calculateQuarterlyEarnings(Id loanId, Date quarterStart) {
@@ -79,7 +82,7 @@ public with sharing class IncentiveCalculator {
             incentivesToSave.add(incentive);
         }
 
-        upsert incentivesToSave Loan_Key__c;
+        upsert incentivesToSave;
     }
 
     private static Map<Id, Loan__c> queryLoans(Set<Id> loanIds) {

@@ -5,7 +5,8 @@
 - `Loan_Balance__c` stores one balance per loan/reporting month.
 - `Lender_Incentive_Config__c` stores independent registration, OI, and FLC eligibility plus rates.
 - `Incentive_Multiplier__c` stores administrator-maintained country or value-chain multipliers.
-- `Incentive__c.Loan_Key__c` is a unique external ID used for idempotent upsert.
+- `Incentive__c.Loan_Key__c` is a unique external ID that prevents duplicate loan incentives;
+  existing records are updated by Salesforce ID so legacy rows with a blank key are migrated safely.
 
 The Apex responsibilities are intentionally small:
 
@@ -58,18 +59,6 @@ The Apex responsibilities are intentionally small:
 
 Add country/value-chain multiplier records only where an adjustment exists. For example, add a
 Country/`Kenya` record with `1.1` and a Value Chain/`Coffee` record with `1.2`.
-
-## Deploy and test
-
-Authenticate a Developer Edition, Trailhead Playground, or other org with custom-object capacity:
-
-```powershell
-sf org login web --alias aceli-dev --set-default
-sf project deploy start --source-dir force-app --target-org aceli-dev --test-level RunLocalTests --wait 30
-sf apex run test --target-org aceli-dev --test-level RunLocalTests --code-coverage --wait 30
-```
-
-
 
 ## Tests included
 
