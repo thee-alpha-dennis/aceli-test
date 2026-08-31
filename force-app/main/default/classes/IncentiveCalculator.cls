@@ -113,6 +113,7 @@ public with sharing class IncentiveCalculator {
     ) {
         Date quarterEndExclusive = quarterStart.addMonths(3);
         Map<Id, List<Loan_Balance__c>> balancesByLoan = new Map<Id, List<Loan_Balance__c>>();
+        Map<Id, Set<Date>> monthsByLoan = new Map<Id, Set<Date>>();
         for (Loan_Balance__c balance : [
             SELECT Loan__c, End_of_Month_Balance__c, Balance_Month__c
             FROM Loan_Balance__c
@@ -121,6 +122,17 @@ public with sharing class IncentiveCalculator {
               AND Balance_Month__c < :quarterEndExclusive
             ORDER BY Balance_Month__c
         ]) {
+            if (!monthsByLoan.containsKey(balance.Loan__c)) {
+                monthsByLoan.put(balance.Loan__c, new Set<Date>());
+            }
+            if (monthsByLoan.get(balance.Loan__c).contains(balance.Balance_Month__c)) {
+                throw new IncentiveCalculatorException(
+                    'Multiple balances exist for loan ' + balance.Loan__c +
+                    ' and month ' + String.valueOf(balance.Balance_Month__c) + '.'
+                );
+            }
+            monthsByLoan.get(balance.Loan__c).add(balance.Balance_Month__c);
+
             if (!balancesByLoan.containsKey(balance.Loan__c)) {
                 balancesByLoan.put(balance.Loan__c, new List<Loan_Balance__c>());
             }
